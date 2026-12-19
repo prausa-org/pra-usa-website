@@ -86,6 +86,8 @@ section{padding:84px 0}
 .chip.on b{color:#fff}
 .rest{border-top:5px solid var(--blue)}
 .rest:nth-child(3n+1){border-top-color:var(--red)}
+.badge{justify-self:start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--red);color:#fff}
+.rec .badge{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
 .loc{font-size:14px;color:var(--muted)}
 .sl{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .sl a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);text-decoration:none;font-size:13px;font-weight:600}
@@ -187,9 +189,9 @@ footer .wm{color:#fff}
 
 <section id="dir"><div class="w">
   <div class="head">
-    <span class="kick"><span data-l=en>Founding restaurants</span><span data-l=es>Restaurantes fundadores</span></span>
+    <span class="kick"><span data-l=en>Restaurants</span><span data-l=es>Restaurantes</span></span>
     <h2><span data-l=en>Find Peruvian food in your state</span><span data-l=es>Encuentra comida peruana en tu estado</span></h2>
-    <p><span data-l=en>Every member restaurant links to its website and social media.</span><span data-l=es>Cada restaurante miembro tiene el link a su web y a sus redes sociales.</span></p>
+    <p><span data-l=en>Founding members have joined the association. Recommended restaurants are standouts selected from the MICHELIN Guide; they are not members of the association.</span><span data-l=es>Los miembros fundadores ya forman parte de la asociación. Los recomendados son restaurantes destacados seleccionados de la Guía MICHELIN y no son miembros de la asociación.</span></p>
   </div>
   <div class="bar">
     <select id="fState" aria-label="State"></select>
@@ -294,7 +296,15 @@ const R=[
  {n:"CVI.CHE 105",c:"Miami",s:"FL",web:"https://www.ceviche105.com",ig:"https://www.instagram.com/ceviche105/",fb:"https://www.facebook.com/Ceviche105/",tt:"https://www.tiktok.com/@ceviche105"},
  {n:"Dr. Limón Ceviche Bar",c:"Miami",s:"FL",web:"https://www.doctorlimon.com",ig:"https://www.instagram.com/drlimonofficial/",fb:"https://www.facebook.com/DrLimonCevicheBar/"},
  {n:"Divino Ceviche",c:"Doral",s:"FL",web:"https://divinoceviche.com",ig:"https://www.instagram.com/divinoceviche/",fb:"https://www.facebook.com/divinoceviche"},
- {n:"Merkado 31",c:"Miami",s:"FL",web:"https://merkado31.com"}
+ {n:"Merkado 31",c:"Miami",s:"FL",web:"https://merkado31.com"},
+ {n:"Barra Callao",c:"North Miami Beach",s:"FL",rec:1,web:"https://barracallao.com/",mi:"https://guide.michelin.com/us/en/florida/north-miami-beach_2883822/restaurant/barra-callao"},
+ {n:"Mission Ceviche",c:"New York",s:"NY",rec:1,web:"https://missionceviche.com/",mi:"https://guide.michelin.com/us/en/new-york-state/new-york/restaurant/mission-ceviche"},
+ {n:"Caleta 111 Cevicheria",c:"Queens",s:"NY",rec:1,mi:"https://guide.michelin.com/us/en/new-york-state/queens/restaurant/caleta-111-cevicheria"},
+ {n:"Causa",c:"Washington",s:"DC",rec:1,web:"https://www.causadc.com/",mi:"https://guide.michelin.com/us/en/district-of-columbia/washington-dc/restaurant/causa"},
+ {n:"Pollo a la Brasa",c:"Los Angeles",s:"CA",rec:1,mi:"https://guide.michelin.com/us/en/california/us-los-angeles/restaurant/pollo-a-la-brasa"},
+ {n:"Chifa",c:"Los Angeles",s:"CA",rec:1,web:"https://www.chifa-la.com/",mi:"https://guide.michelin.com/us/en/california/us-los-angeles/restaurant/chifa"},
+ {n:"La Costanera",c:"Half Moon Bay",s:"CA",rec:1,web:"https://lacostanerarestaurant.com/",mi:"https://guide.michelin.com/us/en/california/half-moon-bay/restaurant/la-costanera"},
+ {n:"Leche de Tigre",c:"San Antonio",s:"TX",rec:1,web:"https://lechedetigretx.com/",mi:"https://guide.michelin.com/us/en/texas/san-antonio_2958156/restaurant/leche-de-tigre"}
 ];
 const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -306,9 +316,9 @@ function draw(){
   const q=$("fQ").value.trim().toLowerCase();
   const cnt={};R.forEach(r=>cnt[r.s]=(cnt[r.s]||0)+1);
   $("chips").innerHTML=`<button class="chip ${sel?"":"on"}" data-s="" type="button">${es?"Todos":"All"}<b>${R.length}</b></button>`+Object.keys(cnt).sort((x,y)=>ST[x].localeCompare(ST[y])).map(k=>`<button class="chip ${sel===k?"on":""}" data-s="${k}" type="button">${ST[k]}<b>${cnt[k]}</b></button>`).join("");
-  const rows=R.filter(r=>(!sel||r.s===sel)&&(!q||(r.n+" "+r.c).toLowerCase().includes(q)));
-  const L=[["web","Website"],["ig","Instagram"],["fb","Facebook"],["tt","TikTok"]];
-  $("list").innerHTML=rows.length?rows.map(r=>`<div class="card rest"><h3>${esc(r.n)}</h3><div class="loc">${esc(r.c)}, ${esc(ST[r.s]||r.s)}</div><div class="sl">${L.filter(([k])=>safe(r[k])).map(([k,l])=>`<a href="${esc(safe(r[k]))}" target="_blank" rel="noopener">${l}</a>`).join("")}</div></div>`).join(""):`<p class="empty">${es?"Aún no hay restaurantes miembros en este estado. ¡Sé el primero en registrarte!":"No member restaurants in this state yet. Be the first to register!"}</p>`;
+  const rows=[...R].sort((a,b)=>(a.rec||0)-(b.rec||0)).filter(r=>(!sel||r.s===sel)&&(!q||(r.n+" "+r.c).toLowerCase().includes(q)));
+  const L=[["web","Website"],["ig","Instagram"],["fb","Facebook"],["tt","TikTok"],["mi","MICHELIN Guide"]];
+  $("list").innerHTML=rows.length?rows.map(r=>`<div class="card rest${r.rec?" rec":""}"><span class="badge">${r.rec?(es?"Recomendado":"Recommended"):(es?"Miembro fundador":"Founding member")}</span><h3>${esc(r.n)}</h3><div class="loc">${esc(r.c)}, ${esc(ST[r.s]||r.s)}</div><div class="sl">${L.filter(([k])=>safe(r[k])).map(([k,l])=>`<a href="${esc(safe(r[k]))}" target="_blank" rel="noopener">${l}</a>`).join("")}</div></div>`).join(""):`<p class="empty">${es?"Aún no hay restaurantes miembros en este estado. ¡Sé el primero en registrarte!":"No member restaurants in this state yet. Be the first to register!"}</p>`;
 }
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;sel=b.dataset.s;$("fState").value=sel;draw()});
 $("fState").addEventListener("change",e=>{sel=e.target.value;draw()});
