@@ -88,6 +88,16 @@ section{padding:84px 0}
 .rest:nth-child(3n+1){border-top-color:var(--red)}
 .gr{font-weight:700;color:#E8A317;font-size:15px}
 .gr span{color:var(--muted);font-weight:400;font-size:13px}
+.news{background:var(--soft)}
+.nw .dt{font-size:13px;color:var(--red);font-weight:600}
+.nw h3{font-size:19px}
+.nw .src{color:light-dark(var(--blue),#8fb4ff);font-weight:600;font-size:14px;text-decoration:none}
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.mo .badge{justify-self:start}
+.rc{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));font-size:15px}
+.rc ul,.rc ol{margin:8px 0 0;padding-left:20px;color:var(--muted);display:grid;gap:4px}
+.mo .sm{font-size:14px}.mo .sm a{color:var(--red);font-weight:600}
+.mo .loc{color:var(--muted);font-size:14px}
 .hint{color:var(--muted,#667);font-size:.9rem;margin:.4rem 0 1rem}
 .hint:empty{display:none}
 .badge{justify-self:start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--red);color:#fff}
@@ -143,6 +153,7 @@ footer .wm{color:#fff}
   <div class="links">
     <a href="#about"><span data-l=en>About</span><span data-l=es>Nosotros</span></a>
     <a href="#dir"><span data-l=en>Restaurants</span><span data-l=es>Restaurantes</span></a>
+    <a href="#news"><span data-l=en>News</span><span data-l=es>Noticias</span></a>
     <a href="#membership"><span data-l=en>Membership</span><span data-l=es>Membresía</span></a>
     <a href="#pacha">PACHA</a>
     <a href="#ads"><span data-l=en>Advertise</span><span data-l=es>Publicidad</span></a>
@@ -206,6 +217,46 @@ footer .wm{color:#fff}
   <div class="adslot" style="margin-bottom:22px"><div><b><span data-l=en>Your ad here</span><span data-l=es>Tu anuncio aquí</span></b><span data-l=en>State sponsor space</span><span data-l=es>Espacio para auspiciador del estado</span> · <a href="#ads"><span data-l=en>Advertise</span><span data-l=es>Anúnciate</span></a></div></div>
   <div class="grid" id="list"></div>
   <p class="note"><span data-l=en>Is your restaurant missing?</span><span data-l=es>¿Falta tu restaurante?</span> <a href="#join" style="color:var(--red);font-weight:600"><span data-l=en>Join as a founding member</span><span data-l=es>Súmate como miembro fundador</span></a></p>
+</div></section>
+
+<section id="news" class="news"><div class="w">
+  <div class="head">
+    <span class="kick"><span data-l=en>Peruvian food news · updated weekly</span><span data-l=es>Noticias de gastronomía peruana · se actualiza cada semana</span></span>
+    <h2><span data-l=en>This week in Peruvian cuisine</span><span data-l=es>Esta semana en la cocina peruana</span></h2>
+  </div>
+  <div class="grid">
+    <article class="card nw"><span class="dt">Dec 15, 2026</span><h3><span data-l=en>Peru named World's Leading Culinary Destination for the sixth year in a row</span><span data-l=es>Perú gana por sexto año seguido el premio a Destino Culinario Líder del Mundo</span></h3><p><span data-l=en>At the World Travel Awards 2026, Peru took six global awards, including best culinary destination, Machu Picchu as leading attraction and PROMPERÚ as best tourism board.</span><span data-l=es>En los World Travel Awards 2026, Perú obtuvo seis premios mundiales, entre ellos mejor destino culinario, Machu Picchu como atracción líder y PROMPERÚ como mejor oficina de turismo.</span></p><a class="src" href="https://www.infobae.com/peru/2026/12/14/peru-conquista-nuevamente-el-mundo-con-su-gastronomia-gana-por-sexto-ano-consecutivo-el-premio-a-mejor-destino-culinario-en-2026/" target="_blank" rel="noopener">Infobae →</a></article>
+    <article class="card nw"><span class="dt">Dec 16, 2026</span><h3><span data-l=en>TasteAtlas 2026/27: Peru has the best cuisine in Latin America</span><span data-l=es>TasteAtlas 2026/27: Perú tiene la mejor gastronomía de Latinoamérica</span></h3><p><span data-l=en>Peru ranks 8th in the world (4.45 of 5) and first in the region, ahead of Mexico and Brazil. Ceviche mixto, bistec a lo pobre and conchitas a la parmesana are among its top-rated dishes.</span><span data-l=es>Perú ocupa el puesto 8 del mundo (4,45 de 5) y el primero de la región, por delante de México y Brasil. El ceviche mixto, el bistec a lo pobre y las conchitas a la parmesana están entre sus platos mejor valorados.</span></p><a class="src" href="https://www.infobae.com/peru/2026/12/16/peru-tiene-la-mejor-gastronomia-de-latinoamerica-segun-tasteatlas-20262027-supera-a-mexico-y-brasil/" target="_blank" rel="noopener">Infobae →</a></article>
+    <article class="card nw"><span class="dt">Dec 2, 2026</span><h3><span data-l=en>Kjolle is the best restaurant in Latin America 2026</span><span data-l=es>Kjolle es el mejor restaurante de Latinoamérica 2026</span></h3><p><span data-l=en>Pía León's restaurant in Barranco, Lima, topped Latin America's 50 Best Restaurants 2026. Peru also placed Mérito and La Mar in the top 10.</span><span data-l=es>El restaurante de Pía León en Barranco, Lima, encabezó Latin America's 50 Best Restaurants 2026. Perú también colocó a Mérito y La Mar en el top 10.</span></p><a class="src" href="https://caretas.pe/ellosellas/gastronomia/la-cocina-peruana-vuelve-a-la-cima-kjolle-de-pia-leon-es-elegido-el-mejor-restaurante-de-latinoamerica-2026" target="_blank" rel="noopener">Caretas →</a></article>
+  </div>
+</div></section>
+
+<section id="month" class="month"><div class="w">
+  <div class="head">
+    <span class="kick"><span data-l=en>December 2026</span><span data-l=es>Diciembre 2026</span></span>
+    <h2><span data-l=en>This month at PRA</span><span data-l=es>Este mes en PRA</span></h2>
+  </div>
+  <div class="two">
+    <article class="card mo">
+      <span class="badge"><span data-l=en>Recipe of the month</span><span data-l=es>Receta del mes</span></span>
+      <h3><span data-l=en>Peruvian Christmas hot chocolate</span><span data-l=es>Chocolate caliente navideño</span></h3>
+      <p><span data-l=en>In Peru, December means a "chocolatada": thick spiced hot chocolate served with panetón. Serves 6.</span><span data-l=es>En el Perú, diciembre es tiempo de chocolatada: chocolate espeso y especiado, servido con panetón. Para 6 tazas.</span></p>
+      <div class="rc"><div><b><span data-l=en>Ingredients</span><span data-l=es>Ingredientes</span></b>
+        <ul data-l=en><li>4 cups (1 L) whole milk</li><li>1 can (12 oz) evaporated milk</li><li>9 oz (250 g) dark or drinking chocolate, 60–70%, chopped</li><li>2 cinnamon sticks and 4 cloves</li><li>4 tbsp sugar, or to taste</li><li>A pinch of salt</li></ul>
+        <ul data-l=es><li>1 litro de leche entera</li><li>1 lata de leche evaporada</li><li>250 g de chocolate para taza o bitter (60–70 %), picado</li><li>2 ramas de canela y 4 clavos de olor</li><li>4 cucharadas de azúcar, o al gusto</li><li>Una pizca de sal</li></ul></div>
+      <div><b><span data-l=en>Method</span><span data-l=es>Preparación</span></b>
+        <ol data-l=en><li>Warm the milk with the cinnamon and cloves for 10 minutes without boiling.</li><li>Add the chocolate and whisk until fully melted.</li><li>Add the evaporated milk, sugar and salt. Simmer 5 minutes, whisking, until it thickens slightly.</li><li>Strain out the spices and serve very hot with a slice of panetón.</li></ol>
+        <ol data-l=es><li>Calienta la leche con la canela y el clavo durante 10 minutos, sin que hierva.</li><li>Agrega el chocolate y bate hasta que se derrita por completo.</li><li>Añade la leche evaporada, el azúcar y la sal. Cocina 5 minutos a fuego bajo, batiendo, hasta que espese un poco.</li><li>Cuela las especias y sirve bien caliente con una tajada de panetón.</li></ol></div></div>
+    </article>
+    <article class="card mo">
+      <span class="badge"><span data-l=en>Restaurant of the month</span><span data-l=es>Restaurante del mes</span></span>
+      <h3>CVI.CHE 105</h3>
+      <div class="loc">Miami, Florida · <span data-l=en>Founding member</span><span data-l=es>Miembro fundador</span></div>
+      <p><span data-l=en>A Miami favorite for ceviches, tiraditos and Peruvian classics, and one of the founding members of PRA. To close the year, we celebrate the restaurants that believed in the association from day one.</span><span data-l=es>Un favorito de Miami por sus ceviches, tiraditos y clásicos peruanos, y uno de los miembros fundadores de PRA. Para cerrar el año, celebramos a los restaurantes que creyeron en la asociación desde el primer día.</span></p>
+      <div class="sl"><a href="https://www.ceviche105.com" target="_blank" rel="noopener">Website</a><a href="https://www.instagram.com/ceviche105/" target="_blank" rel="noopener">Instagram</a></div>
+      <p class="sm"><span data-l=en>Members can be nominated for Restaurant of the month.</span><span data-l=es>Los miembros pueden postular a Restaurante del mes.</span> <a href="#join"><span data-l=en>Join PRA</span><span data-l=es>Únete a PRA</span></a></p>
+    </article>
+  </div>
 </div></section>
 
 <section id="membership"><div class="w">
