@@ -26,6 +26,10 @@ a{color:inherit}
 body.es [data-l=en],body:not(.es) [data-l=es]{display:none}
 header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.flag{width:36px;height:24px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:none;display:block}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.pe{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#fff}
+.pe .flag{width:42px;height:28px}
 .brand img{height:50px;display:block;background:#fff;border-radius:8px;padding:2px 6px}
 .links{display:flex;gap:22px;align-items:center;font-size:15px}
 .links a{text-decoration:none;color:var(--muted)}
@@ -116,13 +120,14 @@ legend{font-size:14px;font-weight:600;padding:0 6px}
 @media(max-width:860px){#pacha .w{grid-template-columns:1fr}}
 footer{background:#0a1220;color:#b9c3d3;padding:44px 0;font-size:14px}
 footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .flag{width:42px;height:28px}
 footer img{height:56px;background:#fff;border-radius:8px;padding:4px 8px}
 @media(max-width:860px){.links a{display:none}.hero,.mission .w,#join .w{grid-template-columns:1fr}.hero .txt{padding:56px 20px}.hero .txt:after{display:none}.hero .pic{min-height:320px}}
 </style>
 </head>
 <body>
 <header><div class="w"><nav>
-  <a class="brand" href="#top" aria-label="Peruvian American Restaurant Association"><img src="logo.png" alt="Peruvian American Restaurant Association"></a>
+  <a class="brand" href="#top" aria-label="Peruvian American Restaurant Association"><img src="logo.png" alt="Peruvian American Restaurant Association"><svg class="flag" viewBox="0 0 3 2" role="img" aria-label="Bandera del Perú"><rect width="3" height="2" fill="#D91023"/><rect x="1" width="1" height="2" fill="#fff"/></svg></a>
   <div class="links">
     <a href="#about"><span data-l=en>About</span><span data-l=es>Nosotros</span></a>
     <a href="#dir"><span data-l=en>Restaurants</span><span data-l=es>Restaurantes</span></a>
@@ -137,6 +142,7 @@ footer img{height:56px;background:#fff;border-radius:8px;padding:4px 8px}
 <main id="top">
 <div class="hero">
   <div class="txt">
+    <span class="pe"><svg class="flag" viewBox="0 0 3 2" role="img" aria-label="Peru flag"><rect width="3" height="2" fill="#D91023"/><rect x="1" width="1" height="2" fill="#fff"/></svg><span data-l=en>Proudly Peruvian, in the USA</span><span data-l=es>Orgullo peruano en Estados Unidos</span></span>
     <h1><span data-l=en>Peruvian restaurants, united across America.</span><span data-l=es>Los restaurantes peruanos, unidos en Estados Unidos.</span></h1>
     <p><span data-l=en>We bring together Peruvian restaurant owners, chefs and partners in every state, to grow our businesses and share our cuisine with every American table.</span><span data-l=es>Reunimos a dueños de restaurantes, chefs y aliados peruanos en cada estado, para hacer crecer nuestros negocios y llevar nuestra cocina a cada mesa americana.</span></p>
     <div class="cta">
@@ -275,7 +281,7 @@ footer img{height:56px;background:#fff;border-radius:8px;padding:4px 8px}
 </main>
 
 <footer><div class="w">
-  <img src="logo.png" alt="Peruvian American Restaurant Association">
+  <div style="display:flex;gap:14px;align-items:center"><img src="logo.png" alt="Peruvian American Restaurant Association"><svg class="flag" viewBox="0 0 3 2" role="img" aria-label="Bandera del Perú"><rect width="3" height="2" fill="#D91023"/><rect x="1" width="1" height="2" fill="#fff"/></svg></div>
   <div><span data-l=en>Promoting Peruvian gastronomy in the United States.</span><span data-l=es>Promoviendo la gastronomía peruana en Estados Unidos.</span><br>© 2026 Peruvian American Restaurant Association (PRA)</div>
 </div></footer>
 
