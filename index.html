@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peruvian American Restaurant Association</title>
+<meta name="claude:search" content="Website for a Peruvian American restaurant association, in English and Spanish. Visitors read its mission and programs, browse a member restaurant directory filtered by state with links to each restaurant's website and social media, see membership plans, ad spaces for sale and a PACHA section, and fill in a sign-up form. Red, white and navy look taken from the association's plate logo.">
+<meta name="description" content="Peruvian American Restaurant Association (PRA): uniting Peruvian restaurants across the United States. Find Peruvian restaurants by state, become a member, advertise.">
+<meta property="og:title" content="Peruvian American Restaurant Association (PRA)">
+<meta property="og:description" content="Uniting Peruvian restaurants across the United States. Find Peruvian restaurants by state.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Peruvian American Restaurant Association","alternateName":"PRA","url":"https://pra-usa.org"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#D90D17;--redd:#A80A12;--blue:#074288;--blued:#05306A;--bg:light-dark(#fff,#0b1424);--soft:light-dark(#F3F6FB,#111d33);--ink:light-dark(#14171c,#eef1f6);--muted:light-dark(#5b6472,#a9b3c3);--line:light-dark(#dfe5ee,#22314d);--card:light-dark(#fff,#0f1a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Questrial,Inter,sans-serif;line-height:1.08;margin:0;font-weight:400}
+h2{font-size:clamp(30px,4.4vw,46px)}
+p{margin:0}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+body.es [data-l=en],body:not(.es) [data-l=es]{display:none}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand img{height:50px;display:block;background:#fff;border-radius:8px;padding:2px 6px}
+.links{display:flex;gap:22px;align-items:center;font-size:15px}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--red)}
+button,.btn{font:600 15px Inter,sans-serif;cursor:pointer}
+.lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px}
+.btn{display:inline-flex;align-items:center;min-height:46px;background:var(--red);color:#fff!important;text-decoration:none;padding:0 22px;border-radius:999px;border:0}
+.btn:hover{background:var(--redd)}
+.btn.alt{background:#fff;color:var(--blue)!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* hero: split flag field like the logo */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:560px}
+.hero .txt{background:var(--blue);color:#fff;padding:72px 48px 72px max(20px,calc((100vw - 1240px)/2 + 20px));display:flex;flex-direction:column;justify-content:center;gap:22px;position:relative}
+.hero .txt:after{content:"";position:absolute;right:0;top:0;bottom:0;width:14px;background:var(--red)}
+.hero h1{font-size:clamp(38px,5.4vw,58px)}
+.hero p{font-size:18px;color:#d6e2f5;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .pic{background:var(--red);display:grid;place-items:center;padding:40px;position:relative;overflow:hidden}
+.plate{width:min(380px,80%);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 30px 60px rgba(0,0,0,.25);position:relative}
+.plate:before{content:"";position:absolute;inset:7%;border-radius:50%;border:2px solid #e6e9ef}
+.plate img{width:78%}
+.stars{position:absolute;inset:0;color:#fff;opacity:.35;font-size:26px;letter-spacing:22px;line-height:2.2;padding:20px;word-break:break-all;pointer-events:none}
+section{padding:84px 0}
+.head{max-width:680px;margin-bottom:40px;display:grid;gap:12px}
+.head p{color:var(--muted);font-size:17px}
+.kick{color:var(--red);font-weight:600;font-size:14px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:10px;align-content:start}
+.card h3{font-size:22px}
+.card p{color:var(--muted);font-size:15px}
+.ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff}
+.ic.r{background:var(--red)}
+.ic svg{width:22px;height:22px}
+.mission{background:var(--red);color:#fff}
+.mission .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:center}
+.mission blockquote{margin:0;font-family:Questrial,sans-serif;font-size:clamp(24px,3vw,34px);line-height:1.25}
+.mission ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:17px}
+.mission li{padding-left:30px;position:relative}
+.mission li:before{content:"★";position:absolute;left:0;color:#fff;opacity:.8}
+/* directory */
+#dir{background:var(--soft)}
+.bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.bar select,.bar input{min-height:46px;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card);color:var(--ink)}
+.bar input{flex:1 1 220px}
+.states{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px}
+.chip b{color:var(--red);margin-left:4px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.on b{color:#fff}
+.rest{border-top:5px solid var(--blue)}
+.rest:nth-child(3n+1){border-top-color:var(--red)}
+.loc{font-size:14px;color:var(--muted)}
+.sl{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sl a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);text-decoration:none;font-size:13px;font-weight:600}
+.sl a:hover{border-color:var(--blue);color:var(--blue)}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+.empty{color:var(--muted);padding:30px 0}
+/* tiers */
+.tiers .card{grid-template-rows:auto auto auto 1fr auto}
+.tiers ul{margin:6px 0 14px;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.tiers li:before{content:"✓ ";color:var(--red);font-weight:700}
+.tiers .feat{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tag{font-size:13px;font-weight:600;color:var(--red)}
+.feat .tag{color:#ffb3b7}
+/* join */
+#join{background:var(--blue);color:#fff}
+#join .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:48px}
+#join .head p{color:#d6e2f5}
+#join .kick{color:#ffb3b7}
+form{background:var(--card);color:var(--ink);border-radius:18px;padding:28px;display:grid;gap:14px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink)}
+textarea{min-height:90px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:12px;margin:0}
+legend{font-size:14px;font-weight:600;padding:0 6px}
+#ok{display:none;color:var(--blue);font-weight:600}
+.price{font-family:Questrial,sans-serif;font-size:34px}
+.price small{font:14px Inter,sans-serif;opacity:.75}
+.adslot{grid-column:1/-1;border:2px dashed var(--line);border-radius:16px;min-height:110px;display:grid;place-items:center;text-align:center;color:var(--muted);background:var(--card);padding:18px;font-size:14px}
+.adslot b{display:block;color:var(--blue);font-size:16px}
+#pacha{background:var(--soft)}
+#pacha .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.pachabox{aspect-ratio:4/3;border-radius:20px;background:linear-gradient(135deg,var(--red) 0 50%,var(--blue) 50%);display:grid;place-items:center;color:#fff;font-family:Questrial,sans-serif;font-size:clamp(48px,8vw,88px);letter-spacing:.04em}
+.ads td,.ads th{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ads table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+.ads th{font-size:14px;color:var(--muted);font-weight:600}
+@media(max-width:860px){#pacha .w{grid-template-columns:1fr}}
+footer{background:#0a1220;color:#b9c3d3;padding:44px 0;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer img{height:56px;background:#fff;border-radius:8px;padding:4px 8px}
+@media(max-width:860px){.links a{display:none}.hero,.mission .w,#join .w{grid-template-columns:1fr}.hero .txt{padding:56px 20px}.hero .txt:after{display:none}.hero .pic{min-height:320px}}
+</style>
+</head>
+<body>
+<header><div class="w"><nav>
+  <a class="brand" href="#top" aria-label="Peruvian American Restaurant Association"><img src="logo.png" alt="Peruvian American Restaurant Association"></a>
+  <div class="links">
+    <a href="#about"><span data-l=en>About</span><span data-l=es>Nosotros</span></a>
+    <a href="#dir"><span data-l=en>Restaurants</span><span data-l=es>Restaurantes</span></a>
+    <a href="#membership"><span data-l=en>Membership</span><span data-l=es>Membresía</span></a>
+    <a href="#pacha">PACHA</a>
+    <a href="#ads"><span data-l=en>Advertise</span><span data-l=es>Publicidad</span></a>
+    <button class="lang" id="lang" type="button">Español</button>
+    <a class="btn" href="#join"><span data-l=en>Join</span><span data-l=es>Únete</span></a>
+  </div>
+</nav></div></header>
+
+<main id="top">
+<div class="hero">
+  <div class="txt">
+    <h1><span data-l=en>Peruvian restaurants, united across America.</span><span data-l=es>Los restaurantes peruanos, unidos en Estados Unidos.</span></h1>
+    <p><span data-l=en>We bring together Peruvian restaurant owners, chefs and partners in every state, to grow our businesses and share our cuisine with every American table.</span><span data-l=es>Reunimos a dueños de restaurantes, chefs y aliados peruanos en cada estado, para hacer crecer nuestros negocios y llevar nuestra cocina a cada mesa americana.</span></p>
+    <div class="cta">
+      <a class="btn" href="#join"><span data-l=en>Register your restaurant</span><span data-l=es>Registra tu restaurante</span></a>
+      <a class="btn alt" href="#dir"><span data-l=en>Find a restaurant</span><span data-l=es>Busca un restaurante</span></a>
+    </div>
+  </div>
+  <div class="pic" aria-hidden="true">
+    <div class="stars">★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★</div>
+    <div class="plate"><img src="logo-mark.png" alt=""></div>
+  </div>
+</div>
+
+<section class="mission" id="about"><div class="w">
+  <blockquote><span data-l=en>Our mission is to strengthen, represent and promote Peruvian restaurants in the United States.</span><span data-l=es>Nuestra misión es fortalecer, representar y promover a los restaurantes peruanos en Estados Unidos.</span></blockquote>
+  <ul>
+    <li><span data-l=en>One voice for Peruvian restaurant owners, state by state</span><span data-l=es>Una sola voz para los restaurantes peruanos, estado por estado</span></li>
+    <li><span data-l=en>Practical tools to run profitable, compliant businesses</span><span data-l=es>Herramientas prácticas para negocios rentables y en regla</span></li>
+    <li><span data-l=en>Pride in the authenticity and quality of our cuisine</span><span data-l=es>Orgullo por la autenticidad y calidad de nuestra cocina</span></li>
+    <li><span data-l=en>Connections between chefs, suppliers and partners</span><span data-l=es>Conexión entre chefs, proveedores y aliados</span></li>
+  </ul>
+</div></section>
+
+<section id="services"><div class="w">
+  <div class="head">
+    <span class="kick"><span data-l=en>What we do</span><span data-l=es>Qué hacemos</span></span>
+    <h2><span data-l=en>Helping members grow</span><span data-l=es>Ayudamos a nuestros miembros a crecer</span></h2>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><h3><span data-l=en>Training</span><span data-l=es>Capacitación</span></h3><p><span data-l=en>Workshops on menu engineering, food cost, food safety and team management.</span><span data-l=es>Talleres de ingeniería de menú, costos, inocuidad y gestión de equipos.</span></p></div>
+    <div class="card"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></div><h3><span data-l=en>Representation</span><span data-l=es>Representación</span></h3><p><span data-l=en>We speak for our members before local institutions, chambers and industry groups.</span><span data-l=es>Representamos a nuestros miembros ante instituciones, cámaras y gremios.</span></p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10v4h4l6 5V5L7 10z"/><path d="M17 8a5 5 0 010 8"/></svg></div><h3><span data-l=en>Promotion</span><span data-l=es>Promoción</span></h3><p><span data-l=en>Festivals, campaigns and a state-by-state directory that brings diners to our members.</span><span data-l=es>Festivales, campañas y un directorio por estados que lleva comensales a nuestros miembros.</span></p></div>
+    <div class="card"><div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h13v10H3zM16 10h4l1 3v4h-5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3><span data-l=en>Supplier network</span><span data-l=es>Red de proveedores</span></h3><p><span data-l=en>Access to importers of ají, choclo, Peruvian potatoes and other key ingredients.</span><span data-l=es>Acceso a importadores de ají, choclo, papas peruanas y otros insumos clave.</span></p></div>
+  </div>
+</div></section>
+
+<section id="dir"><div class="w">
+  <div class="head">
+    <span class="kick"><span data-l=en>Member restaurants</span><span data-l=es>Restaurantes miembros</span></span>
+    <h2><span data-l=en>Find Peruvian food in your state</span><span data-l=es>Encuentra comida peruana en tu estado</span></h2>
+    <p><span data-l=en>Every member restaurant links to its website and social media.</span><span data-l=es>Cada restaurante miembro tiene el link a su web y a sus redes sociales.</span></p>
+  </div>
+  <div class="bar">
+    <select id="fState" aria-label="State"></select>
+    <input id="fQ" type="search" placeholder="Search by name or city / Busca por nombre o ciudad" aria-label="Search">
+  </div>
+  <div class="states" id="chips"></div>
+  <div class="adslot" style="margin-bottom:22px"><div><b><span data-l=en>Your ad here</span><span data-l=es>Tu anuncio aquí</span></b><span data-l=en>State sponsor space</span><span data-l=es>Espacio para auspiciador del estado</span> · <a href="#ads"><span data-l=en>Advertise</span><span data-l=es>Anúnciate</span></a></div></div>
+  <div class="grid" id="list"></div>
+  <p class="note"><span data-l=en>Sample listings for this draft.</span><span data-l=es>Restaurantes de ejemplo para este borrador.</span></p>
+</div></section>
+
+<section id="membership"><div class="w">
+  <div class="head">
+    <span class="kick"><span data-l=en>Membership</span><span data-l=es>Membresía</span></span>
+    <h2><span data-l=en>Join through your state chapter</span><span data-l=es>Únete a través de tu estado</span></h2>
+    <p><span data-l=en>Members join the chapter of the state where they operate and renew every year.</span><span data-l=es>Cada miembro se asocia al capítulo del estado donde opera y renueva cada año.</span></p>
+  </div>
+  <div class="grid tiers">
+    <div class="card"><span class="tag"><span data-l=en>Professionals</span><span data-l=es>Profesionales</span></span><h3>Chef & Staff</h3><div class="price">$— <small><span data-l=en>/ year, price to be set</span><span data-l=es>/ año, precio por definir</span></small></div><ul>
+      <li><span data-l=en>Training discounts</span><span data-l=es>Descuentos en capacitaciones</span></li>
+      <li><span data-l=en>Networking events</span><span data-l=es>Eventos de networking</span></li>
+      <li><span data-l=en>Job board</span><span data-l=es>Bolsa de trabajo</span></li></ul>
+      <a class="btn" href="#join"><span data-l=en>Buy membership</span><span data-l=es>Comprar membresía</span></a></div>
+    <div class="card feat"><span class="tag"><span data-l=en>Most popular</span><span data-l=es>La más elegida</span></span><h3><span data-l=en>Restaurant</span><span data-l=es>Restaurante</span></h3><div class="price">$— <small><span data-l=en>/ year, price to be set</span><span data-l=es>/ año, precio por definir</span></small></div><ul>
+      <li><span data-l=en>Listing in the state directory, with your web and social links</span><span data-l=es>Aparición en el directorio de tu estado, con tu web y redes</span></li>
+      <li><span data-l=en>Training for your whole team</span><span data-l=es>Capacitación para todo tu equipo</span></li>
+      <li><span data-l=en>Supplier discounts</span><span data-l=es>Descuentos con proveedores</span></li>
+      <li><span data-l=en>A vote in your state chapter</span><span data-l=es>Voto en el capítulo de tu estado</span></li></ul>
+      <a class="btn alt" href="#join"><span data-l=en>Buy membership</span><span data-l=es>Comprar membresía</span></a></div>
+    <div class="card"><span class="tag"><span data-l=en>Partners</span><span data-l=es>Aliados</span></span><h3><span data-l=en>Supplier / Sponsor</span><span data-l=es>Proveedor / Auspiciador</span></h3><div class="price">$— <small><span data-l=en>/ year, price to be set</span><span data-l=es>/ año, precio por definir</span></small></div><ul>
+      <li><span data-l=en>Reach member restaurants</span><span data-l=es>Llegada directa a los restaurantes</span></li>
+      <li><span data-l=en>Event sponsorship</span><span data-l=es>Auspicio de eventos</span></li>
+      <li><span data-l=en>Brand visibility</span><span data-l=es>Visibilidad de marca</span></li></ul>
+      <a class="btn" href="#join"><span data-l=en>Buy membership</span><span data-l=es>Comprar membresía</span></a></div>
+  </div>
+</div></section>
+
+<section id="pacha"><div class="w">
+  <a class="pachabox" href="https://www.peruvianchefs.org" target="_blank" rel="noopener" style="text-decoration:none">PACHA</a>
+  <div class="head" style="margin:0">
+    <span class="kick"><span data-l=en>Sister organization</span><span data-l=es>Organización hermana</span></span>
+    <h2>PACHA · Peruvian American Chef Association</h2>
+    <p><span data-l=en>For two decades PACHA has brought together Peruvian chefs in the United States. Restaurants and chefs work hand in hand: PRA represents the businesses, PACHA the professionals in the kitchen.</span><span data-l=es>Desde hace dos décadas PACHA reúne a los chefs peruanos en Estados Unidos. Restaurantes y chefs van de la mano: PRA representa a los negocios y PACHA a los profesionales de la cocina.</span></p>
+    <div class="cta"><a class="btn" href="https://www.peruvianchefs.org" target="_blank" rel="noopener"><span data-l=en>Visit peruvianchefs.org</span><span data-l=es>Visita peruvianchefs.org</span></a></div>
+  </div>
+</div></section>
+
+<section id="ads" class="ads"><div class="w">
+  <div class="head">
+    <span class="kick"><span data-l=en>Advertise with us</span><span data-l=es>Anúnciate con nosotros</span></span>
+    <h2><span data-l=en>Reach Peruvian restaurants and their diners</span><span data-l=es>Llega a los restaurantes peruanos y a sus comensales</span></h2>
+    <p><span data-l=en>Ad spaces for suppliers, importers, distributors and brands.</span><span data-l=es>Espacios publicitarios para proveedores, importadores, distribuidores y marcas.</span></p>
+  </div>
+  <table class="stack">
+    <thead><tr><th><span data-l=en>Space</span><span data-l=es>Espacio</span></th><th><span data-l=en>Where it shows</span><span data-l=es>Dónde aparece</span></th><th><span data-l=en>Price</span><span data-l=es>Precio</span></th></tr></thead>
+    <tbody>
+      <tr><td><b><span data-l=en>Home banner</span><span data-l=es>Banner principal</span></b></td><td><span data-l=en>Full-width banner on the home page</span><span data-l=es>Banner de ancho completo en la portada</span></td><td><span data-l=en>To be set</span><span data-l=es>Por definir</span></td></tr>
+      <tr><td><b><span data-l=en>State sponsor</span><span data-l=es>Auspiciador por estado</span></b></td><td><span data-l=en>Top of the directory when a state is selected</span><span data-l=es>Arriba del directorio al elegir un estado</span></td><td><span data-l=en>To be set</span><span data-l=es>Por definir</span></td></tr>
+      <tr><td><b><span data-l=en>Featured supplier</span><span data-l=es>Proveedor destacado</span></b></td><td><span data-l=en>Card in the supplier network section</span><span data-l=es>Tarjeta en la sección de proveedores</span></td><td><span data-l=en>To be set</span><span data-l=es>Por definir</span></td></tr>
+      <tr><td><b><span data-l=en>Event sponsorship</span><span data-l=es>Auspicio de eventos</span></b></td><td><span data-l=en>Logo on event pages and materials</span><span data-l=es>Logo en eventos y materiales</span></td><td><span data-l=en>To be set</span><span data-l=es>Por definir</span></td></tr>
+    </tbody>
+  </table>
+  <div class="cta" style="margin-top:24px"><a class="btn" href="#join"><span data-l=en>Book an ad space</span><span data-l=es>Reservar un espacio</span></a></div>
+</div></section>
+
+<section id="join"><div class="w">
+  <div class="head">
+    <span class="kick"><span data-l=en>Join us</span><span data-l=es>Únete</span></span>
+    <h2><span data-l=en>Register your restaurant</span><span data-l=es>Registra tu restaurante</span></h2>
+    <p><span data-l=en>Choose your state, add your website and social media, and our team will review your application.</span><span data-l=es>Elige tu estado, agrega tu web y tus redes sociales, y nuestro equipo revisará tu solicitud.</span></p>
+  </div>
+  <form id="f">
+    <label><span data-l=en>Restaurant name</span><span data-l=es>Nombre del restaurante</span><input id="jName" required></label>
+    <div class="row">
+      <label><span data-l=en>State</span><span data-l=es>Estado</span><select id="jState" required></select></label>
+      <label><span data-l=en>City</span><span data-l=es>Ciudad</span><input id="jCity" required></label>
+    </div>
+    <div class="row">
+      <label><span data-l=en>Contact name</span><span data-l=es>Nombre de contacto</span><input id="jContact" required></label>
+      <label>Email<input id="jEmail" type="email" required></label>
+    </div>
+    <fieldset><legend><span data-l=en>Website and social media</span><span data-l=es>Web y redes sociales</span></legend>
+      <label>Website<input id="jWeb" type="url" placeholder="https://"></label>
+      <div class="row">
+        <label>Instagram<input id="jIg" type="url" placeholder="https://instagram.com/..."></label>
+        <label>Facebook<input id="jFb" type="url" placeholder="https://facebook.com/..."></label>
+        <label>TikTok<input id="jTt" type="url" placeholder="https://tiktok.com/@..."></label>
+      </div>
+    </fieldset>
+    <label><span data-l=en>I want to</span><span data-l=es>Quiero</span><select id="jType"><option>Restaurant membership</option><option>Chef &amp; Staff membership</option><option>Supplier / Sponsor membership</option><option>Buy an ad space</option><option>Join PACHA</option></select></label>
+    <button class="btn" type="submit"><span data-l=en>Send application</span><span data-l=es>Enviar solicitud</span></button>
+    <p id="ok"><span data-l=en>Thanks! Here's a preview of your listing in the directory.</span><span data-l=es>¡Gracias! Así se verá tu restaurante en el directorio.</span></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <img src="logo.png" alt="Peruvian American Restaurant Association">
+  <div><span data-l=en>Promoting Peruvian gastronomy in the United States.</span><span data-l=es>Promoviendo la gastronomía peruana en Estados Unidos.</span><br>© 2026 Peruvian American Restaurant Association (PRA)</div>
+</div></footer>
+
+<script>
+{
+const ST={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+const R=[
+ {n:"Sabor Limeño",c:"Miami",s:"FL",web:"https://example.com",ig:"https://instagram.com/",fb:"https://facebook.com/"},
+ {n:"La Chalaca Kitchen",c:"Orlando",s:"FL",ig:"https://instagram.com/",tt:"https://tiktok.com/"},
+ {n:"Pollería El Inca",c:"Kendall",s:"FL",web:"https://example.com",fb:"https://facebook.com/"},
+ {n:"Ceviche & Co.",c:"Paterson",s:"NJ",web:"https://example.com",ig:"https://instagram.com/"},
+ {n:"Rincón Arequipeño",c:"Elizabeth",s:"NJ",fb:"https://facebook.com/"},
+ {n:"Nikkei House",c:"Los Angeles",s:"CA",web:"https://example.com",ig:"https://instagram.com/",tt:"https://tiktok.com/"},
+ {n:"Anticuchos Doña Rosa",c:"San Francisco",s:"CA",ig:"https://instagram.com/"},
+ {n:"El Tumi",c:"Queens",s:"NY",web:"https://example.com",fb:"https://facebook.com/"},
+ {n:"Lomo & Pisco",c:"Arlington",s:"VA",web:"https://example.com",ig:"https://instagram.com/"},
+ {n:"Brasa Norteña",c:"Houston",s:"TX",ig:"https://instagram.com/",fb:"https://facebook.com/"}
+];
+const $=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https?:\/\//i.test(u||"")?u:"";
+let es=false,sel="";
+const opts=all=>(all?`<option value="">${es?"Todos los estados":"All states"}</option>`:`<option value="">${es?"Elige tu estado":"Choose your state"}</option>`)+Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+function fill(){const a=$("fState").value,b=$("jState").value;$("fState").innerHTML=opts(1);$("jState").innerHTML=opts(0);$("fState").value=a;$("jState").value=b}
+function draw(){
+  const q=$("fQ").value.trim().toLowerCase();
+  const cnt={};R.forEach(r=>cnt[r.s]=(cnt[r.s]||0)+1);
+  $("chips").innerHTML=`<button class="chip ${sel?"":"on"}" data-s="" type="button">${es?"Todos":"All"}<b>${R.length}</b></button>`+Object.keys(cnt).sort((x,y)=>ST[x].localeCompare(ST[y])).map(k=>`<button class="chip ${sel===k?"on":""}" data-s="${k}" type="button">${ST[k]}<b>${cnt[k]}</b></button>`).join("");
+  const rows=R.filter(r=>(!sel||r.s===sel)&&(!q||(r.n+" "+r.c).toLowerCase().includes(q)));
+  const L=[["web","Website"],["ig","Instagram"],["fb","Facebook"],["tt","TikTok"]];
+  $("list").innerHTML=rows.length?rows.map(r=>`<div class="card rest"><h3>${esc(r.n)}</h3><div class="loc">${esc(r.c)}, ${esc(ST[r.s]||r.s)}</div><div class="sl">${L.filter(([k])=>safe(r[k])).map(([k,l])=>`<a href="${esc(safe(r[k]))}" target="_blank" rel="noopener">${l}</a>`).join("")}</div></div>`).join(""):`<p class="empty">${es?"Aún no hay restaurantes miembros en este estado. ¡Sé el primero en registrarte!":"No member restaurants in this state yet. Be the first to register!"}</p>`;
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;sel=b.dataset.s;$("fState").value=sel;draw()});
+$("fState").addEventListener("change",e=>{sel=e.target.value;draw()});
+$("fQ").addEventListener("input",draw);
+$("lang").addEventListener("click",()=>{es=!es;document.body.classList.toggle("es",es);document.documentElement.lang=es?"es":"en";$("lang").textContent=es?"English":"Español";fill();draw()});
+$("f").addEventListener("submit",e=>{e.preventDefault();
+  R.unshift({n:$("jName").value,c:$("jCity").value,s:$("jState").value,web:$("jWeb").value,ig:$("jIg").value,fb:$("jFb").value,tt:$("jTt").value});
+  sel=$("jState").value;$("fState").value=sel;$("fQ").value="";draw();e.target.reset();$("ok").style.display="block";
+  $("dir").scrollIntoView();
+});
+fill();draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#f input,#f select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
