@@ -148,6 +148,29 @@ footer .flag{width:42px;height:28px}
 footer .wm{color:#fff}
 @media(max-width:520px){header .wm{font-size:14px}}
 @media(max-width:860px){.links a{display:none}.hero,.mission .w,#join .w{grid-template-columns:1fr}.hero .txt{padding:56px 20px}.hero .txt:after{display:none}.hero .pic{min-height:320px}}
+#news .newsT{font-family:Questrial,Inter,sans-serif;font-size:clamp(64px,11vw,132px);line-height:.9;color:var(--red);letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:18px}
+#news .newsT:after{content:"";flex:1;height:8px;background:var(--blue);border-radius:4px}
+#news .head{max-width:none}
+#news .head h2{font-size:clamp(24px,3vw,34px)}
+#news .kick{font-size:20px}
+.news .card{border-top:5px solid var(--red)}
+.news .card:nth-child(2){border-top-color:var(--blue)}
+.links a.navnews{font-size:22px;font-weight:700;color:var(--red);letter-spacing:.02em}
+.links a.navnews:hover{color:var(--redd,var(--red))}
+#suppliers .excl{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;width:max-content}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs .chip{font-weight:600}
+.chip.cat.on{background:var(--red);border-color:var(--red)}
+.areas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.sup{border-top:5px solid var(--red)}
+.sup.pis{border-top-color:var(--blue)}
+.sup .st{font-size:13px;color:var(--muted)}
+.sup.slot{border-style:dashed;border-top-style:solid;background:transparent}
+.sup.slot h3{color:var(--muted)}
+.sup .ctag{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--red)}
+.sup.pis .ctag{color:var(--blue)}
+.sup a.go{font-weight:600;color:var(--blue);text-decoration:none}
+.sup a.go:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -156,7 +179,8 @@ footer .wm{color:#fff}
   <div class="links">
     <a href="#about"><span data-l=en>About</span><span data-l=es>Nosotros</span></a>
     <a href="#dir"><span data-l=en>Restaurants</span><span data-l=es>Restaurantes</span></a>
-    <a href="#news"><span data-l=en>News</span><span data-l=es>Noticias</span></a>
+    <a href="#suppliers"><span data-l=en>Suppliers</span><span data-l=es>Proveedores</span></a>
+    <a href="#news" class="navnews"><span data-l=en>News</span><span data-l=es>Noticias</span></a>
     <a href="#membership"><span data-l=en>Membership</span><span data-l=es>Membresía</span></a>
     <a href="#pacha">PACHA</a>
     <a href="#ads"><span data-l=en>Advertise</span><span data-l=es>Publicidad</span></a>
@@ -222,8 +246,26 @@ footer .wm{color:#fff}
   <p class="note"><span data-l=en>Is your restaurant missing?</span><span data-l=es>¿Falta tu restaurante?</span> <a href="#join" style="color:var(--red);font-weight:600"><span data-l=en>Join as a founding member</span><span data-l=es>Súmate como miembro fundador</span></a></p>
 </div></section>
 
+<section id="suppliers"><div class="w">
+  <div class="head">
+    <span class="excl">★ <span data-l=en>Members only</span><span data-l=es>Exclusivo para miembros</span></span>
+    <h2><span data-l=en>Ingredient &amp; pisco suppliers</span><span data-l=es>Proveedores de insumos y piscos</span></h2>
+    <p><span data-l=en>Only PRA supplier members ($300/year) appear here. Find who serves your area: Peruvian ingredients and pisco brands, organized by service area.</span><span data-l=es>Aquí aparecen solo los proveedores miembros de PRA ($300/año). Encuentra quién atiende tu zona: insumos peruanos y marcas de pisco, organizados por área de atención.</span></p>
+  </div>
+  <div class="tabs" id="supCat" role="group" aria-label="Category">
+    <button class="chip cat on" data-c="" type="button"><span data-l=en>All</span><span data-l=es>Todos</span></button>
+    <button class="chip cat" data-c="ins" type="button"><span data-l=en>Ingredients</span><span data-l=es>Insumos</span></button>
+    <button class="chip cat" data-c="pis" type="button">Piscos</button>
+  </div>
+  <div class="areas" id="supArea" role="group" aria-label="Service area"></div>
+  <div class="grid" id="supList"></div>
+  <p class="note"><span data-l=en>Open spaces are waiting for supplier members. Each listing shows the company, what it supplies, the states it serves and its contact.</span><span data-l=es>Los espacios disponibles esperan a los proveedores miembros. Cada ficha muestra la empresa, qué ofrece, los estados que atiende y su contacto.</span></p>
+  <div class="cta" style="margin-top:22px"><a class="btn" href="#join" id="supJoin"><span data-l=en>List your company · $300/year</span><span data-l=es>Inscribe tu empresa · $300/año</span></a></div>
+</div></section>
+
 <section id="news" class="news"><div class="w">
   <div class="head">
+    <p class="newsT"><span data-l=en>News</span><span data-l=es>Noticias</span></p>
     <span class="kick"><span data-l=en>Peruvian food news · updated weekly</span><span data-l=es>Noticias de gastronomía peruana · se actualiza cada semana</span></span>
     <h2><span data-l=en>This week in Peruvian cuisine</span><span data-l=es>Esta semana en la cocina peruana</span></h2>
   </div>
@@ -269,13 +311,13 @@ footer .wm{color:#fff}
     <p><span data-l=en>Members join the chapter of the state where they operate and renew every year.</span><span data-l=es>Cada miembro se asocia al capítulo del estado donde opera y renueva cada año.</span></p>
   </div>
   <div class="grid tiers">
-    <div class="card feat"><span class="tag"><span data-l=en>Most popular</span><span data-l=es>La más elegida</span></span><h3><span data-l=en>Restaurant</span><span data-l=es>Restaurante</span></h3><div class="price">$— <small><span data-l=en>/ year, price to be set</span><span data-l=es>/ año, precio por definir</span></small></div><ul>
+    <div class="card feat"><span class="tag"><span data-l=en>Most popular</span><span data-l=es>La más elegida</span></span><h3><span data-l=en>Restaurant</span><span data-l=es>Restaurante</span></h3><div class="price">$200 <small><span data-l=en>/ year</span><span data-l=es>/ año</span></small></div><ul>
       <li><span data-l=en>Listing in the state directory, with your web and social links</span><span data-l=es>Aparición en el directorio de tu estado, con tu web y redes</span></li>
       <li><span data-l=en>ServSafe® training and certification for your team</span><span data-l=es>Capacitación y certificación ServSafe® para tu equipo</span></li>
       <li><span data-l=en>Supplier discounts</span><span data-l=es>Descuentos con proveedores</span></li>
       <li><span data-l=en>A vote in your state chapter</span><span data-l=es>Voto en el capítulo de tu estado</span></li></ul>
       <a class="btn alt" href="#join"><span data-l=en>Buy membership</span><span data-l=es>Comprar membresía</span></a></div>
-    <div class="card"><span class="tag"><span data-l=en>Partners</span><span data-l=es>Aliados</span></span><h3><span data-l=en>Supplier / Sponsor</span><span data-l=es>Proveedor / Auspiciador</span></h3><div class="price">$— <small><span data-l=en>/ year, price to be set</span><span data-l=es>/ año, precio por definir</span></small></div><ul>
+    <div class="card"><span class="tag"><span data-l=en>Partners</span><span data-l=es>Aliados</span></span><h3><span data-l=en>Supplier / Sponsor</span><span data-l=es>Proveedor / Auspiciador</span></h3><div class="price">$300 <small><span data-l=en>/ year</span><span data-l=es>/ año</span></small></div><ul>
       <li><span data-l=en>Reach member restaurants</span><span data-l=es>Llegada directa a los restaurantes</span></li>
       <li><span data-l=en>Event sponsorship</span><span data-l=es>Auspicio de eventos</span></li>
       <li><span data-l=en>Brand visibility</span><span data-l=es>Visibilidad de marca</span></li></ul>
@@ -384,5 +426,41 @@ fill();draw();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#f input,#f select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+{
+const A=[
+ {k:"ne",en:"Northeast",es:"Noreste",st:"NY, NJ, CT, MA, PA, RI, NH, VT, ME"},
+ {k:"se",en:"Southeast",es:"Sureste",st:"FL, GA, NC, SC, VA, DC, MD, DE, TN, AL, MS, KY, WV"},
+ {k:"mw",en:"Midwest",es:"Medio Oeste",st:"IL, OH, MI, IN, WI, MN, MO, IA, KS, NE, ND, SD"},
+ {k:"sw",en:"Southwest",es:"Suroeste",st:"TX, AZ, NM, OK, NV, LA, AR"},
+ {k:"w",en:"West",es:"Oeste",st:"CA, WA, OR, CO, UT, ID, MT, WY, AK, HI"},
+ {k:"nat",en:"Nationwide",es:"Todo el país",st:"50 states / 50 estados"}
+];
+// Supplier members: {n,c:"ins"|"pis",a:[area keys],d_en,d_es,web}
+const S=[];
+const C={ins:["Ingredients","Insumos"],pis:["Piscos","Piscos"]};
+const $=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bi=(e,s)=>`<span data-l=en>${esc(e)}</span><span data-l=es>${esc(s)}</span>`;
+let cat="",area="";
+function draw(){
+  $("supArea").innerHTML=`<button class="chip ${area?"":"on"}" data-a="" type="button">${bi("All areas","Todas las áreas")}</button>`+A.map(x=>`<button class="chip ${area===x.k?"on":""}" data-a="${x.k}" type="button" title="${esc(x.st)}">${bi(x.en,x.es)}</button>`).join("");
+  const cats=cat?[cat]:["ins","pis"],areas=area?A.filter(x=>x.k===area):A;
+  let h="";
+  areas.forEach(x=>cats.forEach(c=>{
+    const m=S.filter(s=>s.c===c&&(s.a.includes(x.k)||(x.k!=="nat"&&s.a.includes("nat"))));
+    m.forEach(s=>{h+=`<div class="card sup ${c}"><span class="ctag">${bi(C[c][0],C[c][1])} · ${bi(x.en,x.es)}</span><h3>${esc(s.n)}</h3><p>${bi(s.d_en||"",s.d_es||"")}</p><div class="st">${esc(x.st)}</div>${/^https?:\/\//i.test(s.web||"")?`<a class="go" href="${esc(s.web)}" target="_blank" rel="noopener">${bi("Contact","Contacto")} →</a>`:""}</div>`});
+    if(!m.length)h+=`<div class="card sup slot ${c}"><span class="ctag">${bi(C[c][0],C[c][1])} · ${bi(x.en,x.es)}</span><h3>${bi("Space available","Espacio disponible")}</h3><p>${c==="pis"?bi("For a pisco brand or distributor serving this area.","Para una marca o distribuidor de pisco que atienda esta zona."):bi("For an importer of ají, choclo, Peruvian potatoes and other ingredients serving this area.","Para un importador de ají, choclo, papas peruanas y otros insumos que atienda esta zona.")}</p><div class="st">${esc(x.st)}</div><a class="go" href="#join" data-sup="1">${bi("Reserve this space","Reserva este espacio")} →</a></div>`;
+  }));
+  $("supList").innerHTML=h;
+}
+$("supCat").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;$("supCat").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));draw()});
+$("supArea").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;area=b.dataset.a;draw()});
+const pick=()=>{const s=$("jType");if(s)s.selectedIndex=1};
+$("supJoin").addEventListener("click",pick);
+$("supList").addEventListener("click",e=>{if(e.target.closest("[data-sup]"))pick()});
+draw();
+}
+</script>
 </body>
 </html>
