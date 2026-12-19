@@ -88,6 +88,8 @@ section{padding:84px 0}
 .rest:nth-child(3n+1){border-top-color:var(--red)}
 .gr{font-weight:700;color:#E8A317;font-size:15px}
 .gr span{color:var(--muted);font-weight:400;font-size:13px}
+.hint{color:var(--muted,#667);font-size:.9rem;margin:.4rem 0 1rem}
+.hint:empty{display:none}
 .badge{justify-self:start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--red);color:#fff}
 .rec .badge{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
 .loc{font-size:14px;color:var(--muted)}
@@ -200,6 +202,7 @@ footer .wm{color:#fff}
     <input id="fQ" type="search" placeholder="Search by name or city / Busca por nombre o ciudad" aria-label="Search">
   </div>
   <div class="states" id="chips"></div>
+  <p class="hint" id="hint"></p>
   <div class="adslot" style="margin-bottom:22px"><div><b><span data-l=en>Your ad here</span><span data-l=es>Tu anuncio aquí</span></b><span data-l=en>State sponsor space</span><span data-l=es>Espacio para auspiciador del estado</span> · <a href="#ads"><span data-l=en>Advertise</span><span data-l=es>Anúnciate</span></a></div></div>
   <div class="grid" id="list"></div>
   <p class="note"><span data-l=en>Is your restaurant missing?</span><span data-l=es>¿Falta tu restaurante?</span> <a href="#join" style="color:var(--red);font-weight:600"><span data-l=en>Join as a founding member</span><span data-l=es>Súmate como miembro fundador</span></a></p>
@@ -299,13 +302,16 @@ const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=u=>/^https?:\/\//i.test(u||"")?u:"";
 let es=false,sel="";
-const opts=all=>(all?`<option value="">${es?"Todos los estados":"All states"}</option>`:`<option value="">${es?"Elige tu estado":"Choose your state"}</option>`)+Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+const opts=all=>(all?`<option value="">${es?"Destacados (elige un estado)":"Featured (pick a state)"}</option>`:`<option value="">${es?"Elige tu estado":"Choose your state"}</option>`)+Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
 function fill(){const a=$("fState").value,b=$("jState").value;$("fState").innerHTML=opts(1);$("jState").innerHTML=opts(0);$("fState").value=a;$("jState").value=b}
 function draw(){
   const q=$("fQ").value.trim().toLowerCase();
   const cnt={};R.forEach(r=>cnt[r.s]=(cnt[r.s]||0)+1);
-  $("chips").innerHTML=`<button class="chip ${sel?"":"on"}" data-s="" type="button">${es?"Todos":"All"}<b>${R.length}</b></button>`+Object.keys(cnt).sort((x,y)=>ST[x].localeCompare(ST[y])).map(k=>`<button class="chip ${sel===k?"on":""}" data-s="${k}" type="button">${ST[k]}<b>${cnt[k]}</b></button>`).join("");
-  const rows=[...R].sort((a,b)=>(a.rec||0)-(b.rec||0)).filter(r=>(!sel||r.s===sel)&&(!q||(r.n+" "+r.c).toLowerCase().includes(q)));
+  $("chips").innerHTML=`<button class="chip ${sel?"":"on"}" data-s="" type="button">${es?"Destacados":"Featured"}</button>`+Object.keys(cnt).sort((x,y)=>ST[x].localeCompare(ST[y])).map(k=>`<button class="chip ${sel===k?"on":""}" data-s="${k}" type="button">${ST[k]}<b>${cnt[k]}</b></button>`).join("");
+  let rows=[...R].sort((a,b)=>(a.rec||0)-(b.rec||0)).filter(r=>(!sel||r.s===sel)&&(!q||(r.n+" "+r.c+" "+(ST[r.s]||"")).toLowerCase().includes(q)));
+  const feat=!sel&&!q;
+  if(feat){const seen={};rows=rows.filter(r=>!r.rec).concat(rows.filter(r=>r.rec&&r.rv>=1000).sort((a,b)=>b.g-a.g||b.rv-a.rv).filter(r=>!seen[r.s]&&(seen[r.s]=1)).slice(0,4));}
+  $("hint").textContent=feat?(es?"Mostrando destacados. Elige un estado para ver sus restaurantes.":"Showing featured restaurants. Pick a state to see its restaurants."):"";
   const L=[["web","Website"],["ig","Instagram"],["fb","Facebook"],["tt","TikTok"],["gm","Google Maps"]];
   $("list").innerHTML=rows.length?rows.map(r=>`<div class="card rest${r.rec?" rec":""}"><span class="badge">${r.rec?(es?"Recomendado":"Recommended"):(es?"Miembro fundador":"Founding member")}</span><h3>${esc(r.n)}</h3><div class="loc">${esc(r.c)}, ${esc(ST[r.s]||r.s)}</div>${r.g?`<div class="gr">★ ${esc(r.g)} <span>(${Number(r.rv).toLocaleString("en-US")} ${es?"reseñas en Google":"Google reviews"})</span></div>`:""}<div class="sl">${L.filter(([k])=>safe(r[k])).map(([k,l])=>`<a href="${esc(safe(r[k]))}" target="_blank" rel="noopener">${l}</a>`).join("")}</div></div>`).join(""):`<p class="empty">${es?"Aún no hay restaurantes miembros en este estado. ¡Sé el primero en registrarte!":"No member restaurants in this state yet. Be the first to register!"}</p>`;
 }
