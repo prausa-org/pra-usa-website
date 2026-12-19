@@ -134,7 +134,10 @@ legend{font-size:14px;font-weight:600;padding:0 6px}
 .adslot b{display:block;color:var(--blue);font-size:16px}
 #pacha{background:var(--soft)}
 #pacha .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.pachabox{aspect-ratio:4/3;border-radius:20px;background:linear-gradient(135deg,var(--red) 0 50%,var(--blue) 50%);display:grid;place-items:center;color:#fff;font-family:Questrial,sans-serif;font-size:clamp(48px,8vw,88px);letter-spacing:.04em}
+.pachabox{border-radius:20px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;gap:14px;padding:36px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.pachabox img{width:min(100%,380px);height:auto}
+.pachabox span{color:#074288;font-weight:600;font-size:15px}
+.pachabox:hover{border-color:var(--red)}
 .ads td,.ads th{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .ads table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
 .ads th{font-size:14px;color:var(--muted);font-weight:600}
@@ -282,7 +285,7 @@ footer .wm{color:#fff}
 </div></section>
 
 <section id="pacha"><div class="w">
-  <a class="pachabox" href="https://www.peruvianchefs.org" target="_blank" rel="noopener" style="text-decoration:none">PACHA</a>
+  <a class="pachabox" href="https://www.peruvianchefs.org" target="_blank" rel="noopener" aria-label="PACHA · peruvianchefs.org"><img src="https://peruvianchefs.org/wp-content/uploads/2025/01/logo-pacha-768x585.png" alt="PACHA · Peruvian American Chef Association" loading="lazy"><span>peruvianchefs.org ↗</span></a>
   <div class="head" style="margin:0">
     <span class="kick"><span data-l=en>Sister organization</span><span data-l=es>Organización hermana</span></span>
     <h2>PACHA · Peruvian American Chef Association</h2>
