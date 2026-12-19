@@ -429,14 +429,11 @@ fill();draw();
 <script>
 {
 const A=[
- {k:"ne",en:"Northeast",es:"Noreste",st:"NY, NJ, CT, MA, PA, RI, NH, VT, ME"},
- {k:"se",en:"Southeast",es:"Sureste",st:"FL, GA, NC, SC, VA, DC, MD, DE, TN, AL, MS, KY, WV"},
- {k:"mw",en:"Midwest",es:"Medio Oeste",st:"IL, OH, MI, IN, WI, MN, MO, IA, KS, NE, ND, SD"},
- {k:"sw",en:"Southwest",es:"Suroeste",st:"TX, AZ, NM, OK, NV, LA, AR"},
- {k:"w",en:"West",es:"Oeste",st:"CA, WA, OR, CO, UT, ID, MT, WY, AK, HI"},
- {k:"nat",en:"Nationwide",es:"Todo el país",st:"50 states / 50 estados"}
+ {k:"e",en:"East",es:"Este",st:"ME, NH, VT, MA, RI, CT, NY, NJ, PA, DE, MD, DC, VA, WV, NC, SC, GA, FL"},
+ {k:"c",en:"Central",es:"Centro",st:"OH, MI, IN, IL, WI, MN, IA, MO, KY, TN, AL, MS, AR, LA, TX, OK, KS, NE, SD, ND"},
+ {k:"w",en:"West",es:"Oeste",st:"CO, NM, AZ, UT, NV, CA, OR, WA, ID, MT, WY, AK, HI"}
 ];
-// Supplier members: {n,c:"ins"|"pis",a:[area keys],d_en,d_es,web}
+// Supplier members: {n,c:"ins"|"pis",a:["e"|"c"|"w"|"nat"],d_en,d_es,web} ("nat" = shows in all three areas)
 const S=[];
 const C={ins:["Ingredients","Insumos"],pis:["Piscos","Piscos"]};
 const $=i=>document.getElementById(i);
