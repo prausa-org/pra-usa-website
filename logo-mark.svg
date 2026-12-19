@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 740">
+  <defs>
+    <clipPath id="c"><circle cx="370" cy="370" r="350"/></clipPath>
+    <clipPath id="w"><rect x="125" y="0" width="115" height="740"/></clipPath>
+    <path id="s" d="M0,-24 L5.6,-7.6 L22.8,-7.4 L9.1,2.9 L14.1,19.4 L0,9.5 L-14.1,19.4 L-9.1,2.9 L-22.8,-7.4 L-5.6,-7.6 Z" fill="#fff"/>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect x="0" y="0" width="125" height="740" fill="#DF030D"/>
+    <rect x="240" y="0" width="120" height="740" fill="#DF030D"/>
+    <rect x="360" y="0" width="380" height="740" fill="#074288"/>
+  </g>
+  <circle cx="370" cy="370" r="258" fill="none" stroke="#fff" stroke-width="11"/>
+  <circle cx="370" cy="370" r="258" fill="none" stroke="#DF030D" stroke-width="11" clip-path="url(#w)"/>
+  <g transform="translate(370 370)">
+    <use href="#s" transform="rotate(-63) translate(310 0) rotate(63)"/>
+    <use href="#s" transform="rotate(-38) translate(310 0) rotate(38)"/>
+    <use href="#s" transform="rotate(-13) translate(310 0) rotate(13)"/>
+    <use href="#s" transform="rotate(13) translate(310 0) rotate(-13)"/>
+    <use href="#s" transform="rotate(38) translate(310 0) rotate(-38)"/>
+    <use href="#s" transform="rotate(63) translate(310 0) rotate(-63)"/>
+  </g>
+  <g fill="#fff">
+    <rect x="276" y="165" width="7" height="100" rx="3"/>
+    <rect x="289.5" y="165" width="7" height="100" rx="3"/>
+    <rect x="303" y="165" width="7" height="100" rx="3"/>
+    <rect x="316.5" y="165" width="7" height="100" rx="3"/>
+    <path d="M276,255 L323.5,255 L323.5,272 Q323.5,302 307,318 L308,332 Q324,470 321,556 Q319,578 300,578 Q281,578 279,556 Q276,470 292,332 L293,318 Q276,302 276,272 Z"/>
+    <path d="M427,165 Q451,172 455,245 Q458,325 447,358 L445,378 Q451,480 449,558 Q448,578 437,578 Q426,578 425,558 Q423,480 429,378 L428,345 Q419,250 427,165 Z"/>
+  </g>
+</svg>
