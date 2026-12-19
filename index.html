@@ -249,6 +249,7 @@ footer .wm{color:#fff}
   <table class="stack">
     <thead><tr><th><span data-l=en>Space</span><span data-l=es>Espacio</span></th><th><span data-l=en>Where it shows</span><span data-l=es>Dónde aparece</span></th><th><span data-l=en>Price</span><span data-l=es>Precio</span></th></tr></thead>
     <tbody>
+      <tr><td><b><span data-l=en>Featured restaurant of the month</span><span data-l=es>Restaurante destacado del mes</span></b></td><td><span data-l=en>"Featured this month" list, the first thing visitors see in the directory</span><span data-l=es>Lista de "Destacados del mes", lo primero que ven los visitantes en el directorio</span></td><td><span data-l=en>To be set</span><span data-l=es>Por definir</span></td></tr>
       <tr><td><b><span data-l=en>Home banner</span><span data-l=es>Banner principal</span></b></td><td><span data-l=en>Full-width banner on the home page</span><span data-l=es>Banner de ancho completo en la portada</span></td><td><span data-l=en>To be set</span><span data-l=es>Por definir</span></td></tr>
       <tr><td><b><span data-l=en>State sponsor</span><span data-l=es>Auspiciador por estado</span></b></td><td><span data-l=en>Top of the directory when a state is selected</span><span data-l=es>Arriba del directorio al elegir un estado</span></td><td><span data-l=en>To be set</span><span data-l=es>Por definir</span></td></tr>
       <tr><td><b><span data-l=en>Featured supplier</span><span data-l=es>Proveedor destacado</span></b></td><td><span data-l=en>Card in the supplier network section</span><span data-l=es>Tarjeta en la sección de proveedores</span></td><td><span data-l=en>To be set</span><span data-l=es>Por definir</span></td></tr>
@@ -282,7 +283,7 @@ footer .wm{color:#fff}
         <label>TikTok<input id="jTt" type="url" placeholder="https://tiktok.com/@..."></label>
       </div>
     </fieldset>
-    <label><span data-l=en>I want to</span><span data-l=es>Quiero</span><select id="jType"><option>Restaurant membership</option><option>Supplier / Sponsor membership</option><option>Buy an ad space</option><option>Join PACHA</option></select></label>
+    <label><span data-l=en>I want to</span><span data-l=es>Quiero</span><select id="jType"><option>Restaurant membership</option><option>Supplier / Sponsor membership</option><option>Feature my restaurant this month</option><option>Buy an ad space</option><option>Join PACHA</option></select></label>
     <button class="btn" type="submit"><span data-l=en>Send application</span><span data-l=es>Enviar solicitud</span></button>
     <p id="ok"><span data-l=en>Thanks! Here's a preview of your listing in the directory.</span><span data-l=es>¡Gracias! Así se verá tu restaurante en el directorio.</span></p>
   </form>
@@ -302,18 +303,19 @@ const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=u=>/^https?:\/\//i.test(u||"")?u:"";
 let es=false,sel="";
-const opts=all=>(all?`<option value="">${es?"Destacados (elige un estado)":"Featured (pick a state)"}</option>`:`<option value="">${es?"Elige tu estado":"Choose your state"}</option>`)+Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+const opts=all=>(all?`<option value="">${es?"Destacados del mes (elige un estado)":"Featured this month (pick a state)"}</option>`:`<option value="">${es?"Elige tu estado":"Choose your state"}</option>`)+Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
 function fill(){const a=$("fState").value,b=$("jState").value;$("fState").innerHTML=opts(1);$("jState").innerHTML=opts(0);$("fState").value=a;$("jState").value=b}
 function draw(){
   const q=$("fQ").value.trim().toLowerCase();
   const cnt={};R.forEach(r=>cnt[r.s]=(cnt[r.s]||0)+1);
-  $("chips").innerHTML=`<button class="chip ${sel?"":"on"}" data-s="" type="button">${es?"Destacados":"Featured"}</button>`+Object.keys(cnt).sort((x,y)=>ST[x].localeCompare(ST[y])).map(k=>`<button class="chip ${sel===k?"on":""}" data-s="${k}" type="button">${ST[k]}<b>${cnt[k]}</b></button>`).join("");
+  $("chips").innerHTML=`<button class="chip ${sel?"":"on"}" data-s="" type="button">${es?"Destacados del mes":"Featured this month"}</button>`+Object.keys(cnt).sort((x,y)=>ST[x].localeCompare(ST[y])).map(k=>`<button class="chip ${sel===k?"on":""}" data-s="${k}" type="button">${ST[k]}<b>${cnt[k]}</b></button>`).join("");
   let rows=[...R].sort((a,b)=>(a.rec||0)-(b.rec||0)).filter(r=>(!sel||r.s===sel)&&(!q||(r.n+" "+r.c+" "+(ST[r.s]||"")).toLowerCase().includes(q)));
   const feat=!sel&&!q;
-  if(feat){const seen={};rows=rows.filter(r=>!r.rec).concat(rows.filter(r=>r.rec&&r.rv>=1000).sort((a,b)=>b.g-a.g||b.rv-a.rv).filter(r=>{const w=r.n.split(" ")[0].toLowerCase();if(seen[r.s]||seen[w])return 0;return seen[r.s]=seen[w]=1}).slice(0,4));}
-  $("hint").textContent=feat?(es?"Mostrando destacados. Elige un estado para ver sus restaurantes.":"Showing featured restaurants. Pick a state to see its restaurants."):"";
+  if(feat){const seen={},paid=rows.filter(r=>r.f);rows.filter(r=>r.f).forEach(r=>{seen[r.s]=seen[r.n.split(" ")[0].toLowerCase()]=1});rows=rows.filter(r=>!r.rec&&!r.f).concat(paid,rows.filter(r=>r.rec&&r.rv>=1000).sort((a,b)=>b.g-a.g||b.rv-a.rv).filter(r=>{const w=r.n.split(" ")[0].toLowerCase();if(seen[r.s]||seen[w])return 0;return seen[r.s]=seen[w]=1}).slice(0,Math.max(0,4-paid.length)));}
+  const mo=new Date().toLocaleDateString(es?"es-ES":"en-US",{month:"long",year:"numeric"});
+  $("hint").innerHTML=feat?(es?`<b>Destacados del mes · ${mo}</b>. Elige un estado para ver todos sus restaurantes. ¿Quieres que tu restaurante aparezca aquí? <a href="#ads">Destácalo este mes</a>.`:`<b>Featured this month · ${mo}</b>. Pick a state to see all its restaurants. Want your restaurant here? <a href="#ads">Feature it this month</a>.`):"";
   const L=[["web","Website"],["ig","Instagram"],["fb","Facebook"],["tt","TikTok"],["gm","Google Maps"]];
-  $("list").innerHTML=rows.length?rows.map(r=>`<div class="card rest${r.rec?" rec":""}"><span class="badge">${r.rec?(es?"Recomendado":"Recommended"):(es?"Miembro fundador":"Founding member")}</span><h3>${esc(r.n)}</h3><div class="loc">${esc(r.c)}, ${esc(ST[r.s]||r.s)}</div>${r.g?`<div class="gr">★ ${esc(r.g)} <span>(${Number(r.rv).toLocaleString("en-US")} ${es?"reseñas en Google":"Google reviews"})</span></div>`:""}<div class="sl">${L.filter(([k])=>safe(r[k])).map(([k,l])=>`<a href="${esc(safe(r[k]))}" target="_blank" rel="noopener">${l}</a>`).join("")}</div></div>`).join(""):`<p class="empty">${es?"Aún no hay restaurantes miembros en este estado. ¡Sé el primero en registrarte!":"No member restaurants in this state yet. Be the first to register!"}</p>`;
+  $("list").innerHTML=rows.length?rows.map(r=>`<div class="card rest${r.rec?" rec":""}"><span class="badge">${r.f?(es?"Destacado del mes":"Featured this month"):r.rec?(es?"Recomendado":"Recommended"):(es?"Miembro fundador":"Founding member")}</span><h3>${esc(r.n)}</h3><div class="loc">${esc(r.c)}, ${esc(ST[r.s]||r.s)}</div>${r.g?`<div class="gr">★ ${esc(r.g)} <span>(${Number(r.rv).toLocaleString("en-US")} ${es?"reseñas en Google":"Google reviews"})</span></div>`:""}<div class="sl">${L.filter(([k])=>safe(r[k])).map(([k,l])=>`<a href="${esc(safe(r[k]))}" target="_blank" rel="noopener">${l}</a>`).join("")}</div></div>`).join(""):`<p class="empty">${es?"Aún no hay restaurantes miembros en este estado. ¡Sé el primero en registrarte!":"No member restaurants in this state yet. Be the first to register!"}</p>`;
 }
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;sel=b.dataset.s;$("fState").value=sel;draw()});
 $("fState").addEventListener("change",e=>{sel=e.target.value;draw()});
